@@ -47,3 +47,9 @@ Board logic, game init, piece/color comparisons, player input flow, piece moveme
 - Used or changed: Used the clearBoard method
 - Result or feedback: Fixed the error but took a long time
 - AI created the commit: Yes
+
+### Add black and white functionality to computer player
+- Asked: Add functionality for computer to be the white pieces and player to be black pieces
+- Used or changed: Used all code after looking through it for errors, none found
+- Result or feedback: Previous AI commits on computer player were not made for easy expandability (and this one isn't great either)
+- AI created the commit: No

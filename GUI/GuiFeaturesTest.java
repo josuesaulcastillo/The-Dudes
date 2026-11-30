@@ -28,8 +28,11 @@ public final class GuiFeaturesTest {
     public static void main(String[] args) throws Exception {
         Path directory = Files.createTempDirectory("chess-tests-");
 
+        Color white = new Color("white");
+        Color black = new Color("black");
         try {
-            checkComputerPlayer(directory);
+            checkComputerPlayer(directory, white);
+            checkComputerPlayer(directory, black);
             checkTwoPlayerGame(directory);
             checkSaveErrors(directory);
 
@@ -49,9 +52,42 @@ public final class GuiFeaturesTest {
         }
     }
 
-    private static void checkComputerPlayer(Path directory) throws IOException {
+    private static void checkComputerPlayer(Path directory, Color computerColor) throws IOException {
         ChessSession game = new ChessSession();
-        game.newGame(true);
+        game.newGame(true, computerColor);
+
+        if (computerColor.isColor("white")) {
+            check(game.computerMode(), "Computer mode starts");
+            check(game.moves().size() == 1,
+                    "Computer starts with one opening move");
+            check(!game.whiteTurn() && game.computerColor().isColor("white"),
+                    "White computer opening leaves Black to move");
+            check(!game.playComputerTurn(),
+                    "Computer cannot take a second turn");
+
+            check(game.move("E7", "E5"), "Human Black opens with E5");
+            check(game.playComputerTurn(),
+                    "Computer replies as White");
+            check(game.moves().size() == 3 && !game.whiteTurn(),
+                    "Human turn returns after the reply");
+
+            check(game.undo() && game.moves().size() == 1 && !game.whiteTurn(),
+                    "Undo removes the human move and computer reply");
+
+            Path file = directory.resolve("computer-white.chess");
+            game.save(file);
+            ChessSession loaded = ChessSession.load(file);
+            check(loaded.computerMode()
+                            && loaded.computerColor().isColor("white")
+                            && !loaded.whiteTurn(),
+                    "Loading restores computer-White mode and turn");
+            check(snapshot(loaded).equals(snapshot(game)),
+                    "Computer-White save round trip");
+            loaded.newGame();
+            check(!loaded.computerMode() && !loaded.playComputerTurn(),
+                    "New Game returns to two-player mode");
+            return;
+        }
 
         check(game.computerMode(), "Computer mode starts");
         check(!game.playComputerTurn(), "Computer waits for White");
@@ -63,7 +99,7 @@ public final class GuiFeaturesTest {
 
         // Choosing a move should leave the board exactly as it was.
         String before = snapshot(game);
-        var choice = new ComputerPlayer().chooseMove(game.board());
+        var choice = new ComputerPlayer().chooseMove(game.board(), computerColor);
         check(choice != null, "Black has an opening reply");
         check(before.equals(snapshot(game)), "Thinking preserves the board and history");
         check(game.board().legalMoves(new Color("black")).contains(choice),
@@ -351,7 +387,10 @@ public final class GuiFeaturesTest {
     }
 
     private static String snapshot(ChessSession game) {
-        return boardText(game) + game.options() + game.computerMode();
+        return boardText(game) + game.options() + game.computerMode()
+                + (game.computerColor() == null
+                ? ""
+                : game.computerColor().color);
     }
 
     private static void check(boolean condition, String message) {

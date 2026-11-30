@@ -24,9 +24,12 @@ public final class ChessWindow extends JFrame {
         super("The Dudes - Chess");
         setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
 
+        Color white = new Color("white");
+        Color black = new Color("black");
         setJMenuBar(new GameMenuBar(
                 () -> newGame(false),
-                () -> newGame(true),
+                () -> newGame(true, white),
+                () -> newGame(true, black),
                 () -> saveGame(),
                 this::loadGame,
                 this::settings));
@@ -68,7 +71,14 @@ public final class ChessWindow extends JFrame {
 
         Piece piece = session.board().getPiece(ChessSession.position(square));
 
-        if (piece != null && piece.getColor().isColor("white") == session.whiteTurn()) {
+        boolean humanTurn = !session.computerMode()
+                || session.computerColor() == null
+                || !session.computerColor().isColor(
+                        session.whiteTurn() ? "white" : "black");
+
+        if (piece != null && humanTurn
+                && piece.getColor().isColor(humanWhite()
+                        ? "white" : "black")) {
             selected = square.equals(selected) ? null : square;
             refresh();
         } else if (selected != null) {
@@ -76,10 +86,21 @@ public final class ChessWindow extends JFrame {
         }
     }
 
+    private boolean humanWhite() {
+        return !session.computerMode()
+                || session.computerColor() == null
+                || session.computerColor().isColor("black");
+    }
+
     // Clicks and drags both come through this method.
     private void move(String from, String to) {
         if (session.finished()) return;
-        if (session.computerMode() && !session.whiteTurn()) return;
+        if (session.computerMode()
+                && session.computerColor() != null
+                && session.computerColor().isColor(
+                session.whiteTurn() ? "white" : "black")) {
+            return;
+        }
 
         selected = null;
 
@@ -124,6 +145,14 @@ public final class ChessWindow extends JFrame {
         if (!mayDiscard()) return;
 
         session.newGame(againstComputer);
+        selected = null;
+        refresh();
+    }
+
+    private void newGame(boolean againstComputer, Color computerColor) {
+        if (!mayDiscard()) return;
+
+        session.newGame(againstComputer, computerColor);
         selected = null;
         refresh();
     }
@@ -267,8 +296,14 @@ public final class ChessWindow extends JFrame {
             status.setText(side + " to move - click or drag a piece.");
         }
 
-        setTitle("The Dudes - Chess"
-                + (session.computerMode() ? " | You: White vs. Computer: Black" : "")
+        String computerTitle = "";
+        if (session.computerMode() && session.computerColor() != null) {
+            boolean computerWhite = session.computerColor().isColor("white");
+            computerTitle = computerWhite
+                    ? " | You: Black vs. Computer: White"
+                    : " | You: White vs. Computer: Black";
+        }
+        setTitle("The Dudes - Chess" + computerTitle
                 + (session.dirty() ? " *" : ""));
     }
 

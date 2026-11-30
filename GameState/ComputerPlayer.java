@@ -6,16 +6,20 @@ import Pieces.*;
 
 /** Plays Black and considers what White could capture on the next turn. */
 public final class ComputerPlayer {
-    public Board.Move chooseMove(Board board) {
-        List<Board.Move> moves = board.legalMoves(new Color("black"));
+    public Board.Move chooseMove(Board board, Color color) {
+        List<Board.Move> moves = board.legalMoves(color);
         Collections.shuffle(moves);
 
         Board.Move best = null;
         int bestScore = Integer.MIN_VALUE;
+        Color otherColor = new Color("white");
+        if (color.isColor("white")) {
+            otherColor.setColor("black");
+        }
 
         for (Board.Move move : moves) {
             int captured = value(board.getPiece(move.to()));
-            int score = board.preview(move, () -> scorePosition(board, move, captured));
+            int score = board.preview(move, () -> scorePosition(board, move, captured, otherColor));
 
             if (score > bestScore) {
                 best = move;
@@ -26,10 +30,9 @@ public final class ComputerPlayer {
         return best;
     }
 
-    private int scorePosition(Board board, Board.Move move, int captured) {
-        Color white = new Color("white");
-        List<Board.Move> replies = board.legalMoves(white);
-        boolean check = board.isCheck(white);
+    private int scorePosition(Board board, Board.Move move, int captured, Color otherColor) {
+        List<Board.Move> replies = board.legalMoves(otherColor);
+        boolean check = board.isCheck(otherColor);
 
         if (replies.isEmpty()) {
             return check ? 10000 : 0;

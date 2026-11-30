@@ -4,11 +4,12 @@ import javax.swing.*;
 
 public final class GameMenuBar extends JMenuBar {
 
-    public GameMenuBar(Runnable fresh, Runnable computer, Runnable save,
+    public GameMenuBar(Runnable fresh, Runnable computerWhite, Runnable computerBlack, Runnable save,
                        Runnable load, Runnable settings) {
         JMenu game = new JMenu("Game");
         addItem(game, "New Game", fresh);
-        addItem(game, "Play vs. Computer", computer);
+        addItem(game, "Play vs. Computer as White", computerWhite);
+        addItem(game, "Play vs. Computer as Black", computerBlack);
         addItem(game, "Save Game", save);
         addItem(game, "Load Game", load);
 

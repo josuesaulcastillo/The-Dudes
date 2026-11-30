@@ -19,6 +19,7 @@ public final class ChessSession {
     private boolean whiteTurn = true;
     private boolean finished;
     private boolean computerMode;
+    private Color computerColor;
 
     private SettingsDialog.Options options =
             new SettingsDialog.Options(0, 0, 1);
@@ -64,6 +65,10 @@ public final class ChessSession {
     public SettingsDialog.Options options() {
         return options;
     }
+    
+    public Color computerColor() {
+        return computerColor;
+    }
 
     public void setOptions(SettingsDialog.Options value) {
         options = java.util.Objects.requireNonNull(value);
@@ -86,6 +91,12 @@ public final class ChessSession {
     }
 
     public void newGame(boolean againstComputer) {
+        if (againstComputer) {
+            Color defaultColor = new Color("black");
+            computerColor = defaultColor;
+        } else {
+            computerColor = null;
+        }
         computerMode = againstComputer;
         board.initializePieces();
         moves.clear();
@@ -94,12 +105,27 @@ public final class ChessSession {
         savedState = document();
     }
 
+    public void newGame(boolean againstComputer, Color computerColor) {
+        newGame(againstComputer);
+        java.util.Objects.requireNonNull(computerColor,
+                "Computer color cannot be null.");
+        if (!againstComputer) {
+            this.computerColor = null;
+            return;
+        }
+        this.computerColor = computerColor;
+        if (computerColor.isColor("white")) {
+            playComputerTurn();
+        }
+    }
+
     public boolean playComputerTurn() {
-        if (!computerMode || whiteTurn || finished) {
+        if (!computerMode || computerColor == null || finished
+                || (whiteTurn != computerColor.isColor("white"))) {
             return false;
         }
 
-        Board.Move reply = new ComputerPlayer().chooseMove(board);
+        Board.Move reply = new ComputerPlayer().chooseMove(board, computerColor);
         return reply != null && move(reply.from().toString(), reply.to().toString());
     }
 
@@ -144,8 +170,14 @@ public final class ChessSession {
             return false;
         }
 
-        // After Black replies, undo both moves so White can try again.
-        int count = computerMode && whiteTurn ? 2 : 1;
+        // Undo a human move together with the computer reply that follows it.
+        int count = 1;
+        Move last = moves.get(moves.size() - 1);
+        if (computerMode && computerColor != null
+                && last.white == computerColor.isColor("white")
+                && moves.size() >= 2) {
+            count = 2;
+        }
         List<Move> remaining =
                 new ArrayList<>(moves.subList(0, moves.size() - count));
 
@@ -167,7 +199,14 @@ public final class ChessSession {
 
         text.append(options.theme()).append(' ')
                 .append(options.pieces()).append(' ')
-                .append(options.size()).append('\n');
+                .append(options.size());
+        if (computerMode) {
+            text.append(' ').append(
+                    computerColor != null
+                            && computerColor.isColor("white")
+                            ? "white" : "black");
+        }
+        text.append('\n');
 
         for (Move move : moves) {
             text.append(move.from()).append(' ')
@@ -212,7 +251,8 @@ public final class ChessSession {
         try {
             String[] settings = lines.get(1).trim().split("\\s+");
 
-            if (settings.length != 3) {
+            if (settings.length != 3
+                    && !(candidate.computerMode && settings.length == 4)) {
                 throw new IllegalArgumentException();
             }
 
@@ -221,7 +261,26 @@ public final class ChessSession {
                     Integer.parseInt(settings[1]),
                     Integer.parseInt(settings[2])));
 
-            for (int i = 2; i < lines.size(); i++) {
+            int moveStart = 2;
+            if (candidate.computerMode) {
+                candidate.computerColor = new Color("black");
+                if (settings.length == 4) {
+                    if (!settings[3].equals("white")
+                            && !settings[3].equals("black")) {
+                        throw new IllegalArgumentException();
+                    }
+                    candidate.computerColor = new Color(settings[3]);
+                } else if (lines.size() >= 3
+                        && (lines.get(2).equals("DUDES_AI_WHITE")
+                        || lines.get(2).equals("DUDES_AI_BLACK"))) {
+                    candidate.computerColor = new Color(
+                            lines.get(2).equals("DUDES_AI_WHITE")
+                                    ? "white" : "black");
+                    moveStart = 3;
+                }
+            }
+
+            for (int i = moveStart; i < lines.size(); i++) {
                 String[] move = lines.get(i).trim().split("\\s+");
 
                 if (move.length != 2 || !candidate.move(move[0], move[1])) {
