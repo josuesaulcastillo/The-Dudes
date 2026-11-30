@@ -1,6 +1,8 @@
 package GameState;
+
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
 import Pieces.Bishop;
 import Pieces.King;
@@ -13,22 +15,21 @@ import Pieces.Rook;
 public class Board {
     private Position[][] board;
 
-    /**
-     * Class constructor.
-     */
     public Board() {
         board = new Position[8][8];
+
         for (int file = 0; file < 8; file++) {
             for (int rank = 1; rank <= 8; rank++) {
                 board[file][rank - 1] =
-                    new Position(String.valueOf((char) ('A' + file)), rank);
+                        new Position(String.valueOf((char) ('A' + file)), rank);
             }
         }
+
         initializePieces();
     }
 
     /**
-     * Initializes the board with the standard chess starting positions.
+     * Sets up both sides in their starting positions.
      */
     public void initializePieces() {
         clearBoard();
@@ -44,8 +45,10 @@ public class Board {
         placePiece(new Bishop(white, new Position("F", 1)), "F", 1);
         placePiece(new Knight(white, new Position("G", 1)), "G", 1);
         placePiece(new Rook(white, new Position("H", 1)), "H", 1);
+
         for (char file = 'A'; file <= 'H'; file++) {
-            placePiece(new Pawn(white, new Position(String.valueOf(file), 2)), String.valueOf(file), 2);
+            String name = String.valueOf(file);
+            placePiece(new Pawn(white, new Position(name, 2)), name, 2);
         }
 
         placePiece(new Rook(black, new Position("A", 8)), "A", 8);
@@ -56,163 +59,184 @@ public class Board {
         placePiece(new Bishop(black, new Position("F", 8)), "F", 8);
         placePiece(new Knight(black, new Position("G", 8)), "G", 8);
         placePiece(new Rook(black, new Position("H", 8)), "H", 8);
+
         for (char file = 'A'; file <= 'H'; file++) {
-            placePiece(new Pawn(black, new Position(String.valueOf(file), 7)), String.valueOf(file), 7);
+            String name = String.valueOf(file);
+            placePiece(new Pawn(black, new Position(name, 7)), name, 7);
         }
     }
 
     private void clearBoard() {
-        for (int file = 0; file < board.length; file++) {
-            for (int rank = 0; rank < board[file].length; rank++) {
-                board[file][rank].setPiece(null);
+        for (Position[] file : board) {
+            for (Position square : file) {
+                square.setPiece(null);
             }
         }
     }
 
     private void placePiece(Piece piece, String file, int rank) {
         Position location = getBoardPosition(new Position(file, rank));
+
         if (location == null || location.getPiece() != null) {
             return;
         }
+
         location.setPiece(piece);
         piece.setPosition(location);
     }
 
     private Position getBoardPosition(Position position) {
-        if (position == null) {
-            return null;
-        }
+        if (position == null) return null;
+
         String file = position.getFile();
         int rank = position.getRank();
-        if (file == null || file.length() != 1) {
-            return null;
-        }
+
+        if (file == null || file.length() != 1) return null;
+
         int fileIndex = Character.toUpperCase(file.charAt(0)) - 'A';
         if (fileIndex < 0 || fileIndex > 7 || rank < 1 || rank > 8) {
             return null;
         }
+
         return board[fileIndex][rank - 1];
     }
 
-    /**
-     * Returns the piece on the board at the specified position.
-     * 
-     * @param position a position with a rank and file on the board
-     * @return Piece that sits at the specified positon
-     */
     public Piece getPiece(Position position) {
-        Position slot = getBoardPosition(position);
-        return slot == null ? null : slot.getPiece();
+        Position square = getBoardPosition(position);
+        return square == null ? null : square.getPiece();
     }
 
+    public record Move(Position from, Position to) {}
+
     /**
-     * Moves a piece to a destination without checking chess rules.
-     * Any piece already at the destination is removed from the board.
-     *
-     * @param from source square
-     * @param to destination square
-     * @return the piece removed from the destination, or null if it was empty
+     * Makes a legal move and returns the captured piece, if any.
      */
     public Piece movePiece(Position from, Position to) {
-        Position fromSlot = getBoardPosition(from);
-        Position toSlot = getBoardPosition(to);
-        if (fromSlot == null || toSlot == null) {
+        Position source = getBoardPosition(from);
+        Position destination = getBoardPosition(to);
+
+        if (source == null || destination == null) {
             throw new IllegalArgumentException("Both positions must be on the board.");
         }
-        if (fromSlot == toSlot) {
-            return null;
-        }
+        if (source == destination) return null;
 
-        Piece movingPiece = fromSlot.getPiece();
-        if (movingPiece == null) {
+        Piece piece = source.getPiece();
+        if (piece == null) {
             throw new IllegalStateException("There is no piece at the source position.");
         }
-        
-        Color currentColor = movingPiece.getColor();
-        Color oppColor = new Color("white");
-        if (currentColor.isColor("white")) {
-            oppColor.setColor("black");
-        }
-        
-        List<Position> possibleMoves = new ArrayList<>(movingPiece.possibleMoves(this));
-        if (!possibleMoves.contains(toSlot)) {
-            throw new IllegalArgumentException("That piece cannot move to that position.");
+
+        Move move = new Move(source, destination);
+
+        if (!piece.possibleMoves(this).contains(destination) || !kingSafe(move, piece)) {
+            throw new IllegalArgumentException("Illegal chess move.");
         }
 
-        Piece capturedPiece = toSlot.getPiece();
-        Position originalMovingPiecePosition = movingPiece.getPosition();
-        fromSlot.setPiece(null);
-        toSlot.setPiece(movingPiece);
-        movingPiece.setPosition(toSlot);
-
-        if (capturedPiece != null) {
-            capturedPiece.setPosition(null);
-        }
-
-        if (isCheck(movingPiece.getColor())) {
-            //return boardstate
-            fromSlot.setPiece(movingPiece);
-            toSlot.setPiece(capturedPiece);
-            movingPiece.setPosition(originalMovingPiecePosition);
-
-            if (capturedPiece != null) {
-                capturedPiece.setPosition(toSlot);
-            }
-
-            throw new IllegalArgumentException("That move leaves the king in check!");
-        }
-
-        return capturedPiece;
+        return relocate(source, destination);
     }
-    
+
+    private Piece relocate(Position from, Position to) {
+        Piece moving = from.getPiece();
+        Piece captured = to.getPiece();
+
+        from.setPiece(null);
+        to.setPiece(moving);
+        moving.setPosition(to);
+
+        if (captured != null) {
+            captured.setPosition(null);
+        }
+
+        return captured;
+    }
+
+    /**
+     * Tries a move, evaluates the resulting position, then restores the board.
+     */
+    <T> T preview(Move move, Supplier<T> evaluation) {
+        Position from = getBoardPosition(move.from());
+        Position to = getBoardPosition(move.to());
+        Piece captured = relocate(from, to);
+
+        try {
+            return evaluation.get();
+        } finally {
+            relocate(to, from);
+            to.setPiece(captured);
+
+            if (captured != null) {
+                captured.setPosition(to);
+            }
+        }
+    }
+
+    private boolean kingSafe(Move move, Piece piece) {
+        return !(getPiece(move.to()) instanceof King)
+                && preview(move, () -> !isCheck(piece.getColor()));
+    }
+
+    /**
+     * Finds every move this side can make while keeping its king safe.
+     */
+    public List<Move> legalMoves(Color color) {
+        List<Move> moves = new ArrayList<>();
+
+        for (Position[] file : board) {
+            for (Position from : file) {
+                Piece piece = from.getPiece();
+
+                if (piece == null || !piece.getColor().isColor(color)) {
+                    continue;
+                }
+
+                for (Position to : piece.possibleMoves(this)) {
+                    Move move = new Move(from, to);
+
+                    if (kingSafe(move, piece)) {
+                        moves.add(move);
+                    }
+                }
+            }
+        }
+
+        return moves;
+    }
+
     public Position getKingPosition(Color color) {
         if (color == null) {
             throw new IllegalArgumentException("King color is undefined.");
         }
 
-        Position kingPosition = null;
-        for (int file = 0; file < board.length; file++) {
-            for (int rank = 0; rank < board[file].length; rank++) {
-                Position currentPosition = board[file][rank];
-                Piece piece = currentPosition == null ? null : currentPosition.getPiece();
-                if (piece instanceof King && piece.getColor() != null && piece.getColor().isColor(color)) {
-                    kingPosition = currentPosition;
-                    break;
+        for (Position[] file : board) {
+            for (Position square : file) {
+                Piece piece = square.getPiece();
+
+                if (piece instanceof King && piece.getColor() != null
+                        && piece.getColor().isColor(color)) {
+                    return square;
                 }
             }
-            if (kingPosition != null) {
-                break;
-            }
         }
 
-        if (kingPosition == null) {
-            throw new IllegalStateException(color + " has no king.");
-        }
-
-        return kingPosition;
-
+        throw new IllegalStateException(color + " has no king.");
     }
 
-    /**
-     * Returns a boolean of whether a specified color is in check.
-     * 
-     * @param color the color to check
-     * @return boolean of whether that color is in check
-     */
-    public boolean isCheck(Color color) {        
+    public boolean isCheck(Color color) {
         if (color == null) {
-            throw new IllegalArgumentException("isCheck color is undefined.");
+            throw new IllegalArgumentException("Check color is undefined.");
         }
-        Position kingPosition = getKingPosition(color);
 
-        for (int file = 0; file < board.length; file++) {
-            for (int rank = 0; rank < board[file].length; rank++) {
-                Position currentPosition = board[file][rank];
-                Piece piece = currentPosition == null ? null : currentPosition.getPiece();
-                if (piece == null || piece.getColor() == null || piece.getColor().isColor(color)) {
+        Position king = getKingPosition(color);
+
+        for (Position[] file : board) {
+            for (Position square : file) {
+                Piece piece = square.getPiece();
+
+                if (piece == null || piece.getColor() == null
+                        || piece.getColor().isColor(color)) {
                     continue;
                 }
-                if (piece.possibleMoves(this).contains(kingPosition)) {
+
+                if (piece.possibleMoves(this).contains(king)) {
                     return true;
                 }
             }
@@ -220,79 +244,21 @@ public class Board {
 
         return false;
     }
-    
-    /**
-     * Returns a boolean of whether a specified color is checkmated.
-     * 
-     * @param color the color to check
-     * @return boolean of whether that color is in checkmate
-     */
+
     public boolean isCheckmate(Color color) {
-        if (!isCheck(color)) {
-            return false;
-        }
-
-        for (int file = 0; file < board.length; file++) {
-            for (int rank = 0; rank < board[file].length; rank++) {
-                Position fromPosition = board[file][rank];
-                Piece piece = fromPosition == null ? null : fromPosition.getPiece();
-                if (piece == null || !piece.getColor().isColor(color)) {
-                    continue;
-                }
-
-                List<Position> moves = piece.possibleMoves(this);
-                for (Position toPosition : moves) {
-                    Position toSlot = getBoardPosition(toPosition);
-                    if (toSlot == null) {
-                        continue;
-                    }
-                    Piece target = toSlot.getPiece();
-                    Position fromSlot = fromPosition;
-                    fromSlot.setPiece(null);
-                    toSlot.setPiece(piece);
-                    piece.setPosition(toSlot);
-                    boolean stillInCheck = isCheck(color);
-                    toSlot.setPiece(target);
-                    fromSlot.setPiece(piece);
-                    piece.setPosition(fromSlot);
-                    if (!stillInCheck) {
-                        return false;
-                    }
-                }
-            }
-        }
-
-        return true;
+        return isCheck(color) && legalMoves(color).isEmpty();
     }
 
-    /**
-     * Places pieces at 
-     */
     public void placePiece(Piece piece) {
         if (piece == null || piece.getPosition() == null) {
             throw new IllegalArgumentException("Piece and position must not be null.");
         }
 
-        Position position = piece.getPosition();
-        String fileName = position.getFile();
-        int rank = position.getRank();
+        Position square = getBoardPosition(piece.getPosition());
 
-        if (fileName == null || fileName.length() != 1
-                || rank < 1 || rank > 8) {
+        if (square == null) {
             throw new IllegalArgumentException("Position must be on the board.");
         }
-
-        int file = Character.toUpperCase(fileName.charAt(0)) - 'A';
-        if (file < 0 || file >= 8) {
-            throw new IllegalArgumentException("File must be between A and H.");
-        }
-
-        Position square = board[file][rank - 1];
-        if (square == null) {
-            square = new Position(String.valueOf((char) ('A' + file)), rank);
-            board[file][rank - 1] = square;
-        }
-
         if (square.getPiece() != null) {
             throw new IllegalStateException("Square is already occupied.");
         }
@@ -301,27 +267,29 @@ public class Board {
         piece.setPosition(square);
     }
 
-    /**
-     * Prints the current board state to the terminal.
-     */
     public void display() {
         for (int rank = board[0].length - 1; rank >= 0; rank--) {
             System.out.print((rank + 1) + " ");
+
             for (int file = 0; file < board.length; file++) {
-                Position position = board[file][rank];
-                Piece piece = position == null ? null : position.getPiece();
+                Piece piece = board[file][rank].getPiece();
                 char symbol = ' ';
+
                 if (piece != null) {
                     String name = piece.getClass().getSimpleName();
                     symbol = name.isEmpty() ? '?' : name.charAt(0);
+
                     if (piece.getColor() != null && "black".equals(piece.getColor().color)) {
                         symbol = Character.toLowerCase(symbol);
                     }
                 }
+
                 System.out.print("|" + symbol);
             }
+
             System.out.println("|");
         }
+
         System.out.println("  A B C D E F G H");
     }
 }
