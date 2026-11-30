@@ -1,25 +1,14 @@
 package GUI;
+
 import javax.swing.*;
 
-/**
- * Menu controls delegate to the window so they never
- * retain a stale game model.
- */
 public final class GameMenuBar extends JMenuBar {
 
-    /**
-     * Creates the game and appearance menus
-     * from action callbacks.
-     */
-    public GameMenuBar(
-            Runnable fresh,
-            Runnable save,
-            Runnable load,
-            Runnable settings) {
-
+    public GameMenuBar(Runnable fresh, Runnable computer, Runnable save,
+                       Runnable load, Runnable settings) {
         JMenu game = new JMenu("Game");
-
         addItem(game, "New Game", fresh);
+        addItem(game, "Play vs. Computer", computer);
         addItem(game, "Save Game", save);
         addItem(game, "Load Game", load);
 
@@ -30,14 +19,7 @@ public final class GameMenuBar extends JMenuBar {
         add(appearance);
     }
 
-    /**
-     * Adds one menu item and its listener.
-     */
-    private void addItem(
-            JMenu menu,
-            String title,
-            Runnable action) {
-
+    private void addItem(JMenu menu, String title, Runnable action) {
         JMenuItem item = new JMenuItem(title);
         item.addActionListener(event -> action.run());
         menu.add(item);
