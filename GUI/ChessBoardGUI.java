@@ -1,3 +1,4 @@
+package GUI;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.GridLayout;
@@ -10,6 +11,10 @@ import java.util.function.Consumer;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
+import GameState.Board;
+import GameState.Position;
+import Pieces.Piece;
+
 /**
  * Swing view of an 8x8 chessboard, with White's pieces at the bottom.
  * Coordinates are standard chess positions: A1 at bottom left, H8 at top right.
@@ -21,11 +26,12 @@ public class ChessBoardGUI extends JPanel {
     private final JPanel[][] squares = new JPanel[BOARD_SIZE][BOARD_SIZE];
     private final ChessPieceDisplay[][] pieceLabels =
             new ChessPieceDisplay[BOARD_SIZE][BOARD_SIZE];
-    private final boolean[][] highlights = new boolean[BOARD_SIZE][BOARD_SIZE];
+    private final int[][] highlights = new int[BOARD_SIZE][BOARD_SIZE];
 
     private java.awt.Color lightColor = new java.awt.Color(238, 238, 210);
     private java.awt.Color darkColor = new java.awt.Color(118, 150, 86);
-    private java.awt.Color highlightColor = new java.awt.Color(245, 235, 100);
+    private java.awt.Color yellowHighlightColor = new java.awt.Color(245, 235, 100);
+    private java.awt.Color redHighlightColor = new java.awt.Color(255, 0, 0);
 
     private Consumer<Position> squareClickListener;
     private BiConsumer<Position, Position> squareDragListener;
@@ -154,9 +160,14 @@ public class ChessBoardGUI extends JPanel {
         }
     }
 
-    /** Highlights a square, or clears that square's highlight. */
-    public void highlightSquare(Position position, boolean show) {
-        highlights[rowOf(position)][colOf(position)] = show;
+    /** Highlights a square, or clears that square's highlight. 
+     * color:
+     * 1 = yellow
+     * 2 = red
+     * anything else = default
+    */
+    public void highlightSquare(Position position, int color) {
+        highlights[rowOf(position)][colOf(position)] = color;
         updateSquareColors();
     }
 
@@ -164,20 +175,28 @@ public class ChessBoardGUI extends JPanel {
     public void clearHighlights() {
         for (int row = 0; row < BOARD_SIZE; row++) {
             for (int col = 0; col < BOARD_SIZE; col++) {
-                highlights[row][col] = false;
+                highlights[row][col] = 0;
             }
         }
         updateSquareColors();
     }
 
+    /**
+     * Updates colors of each square
+     */
     private void updateSquareColors() {
         for (int row = 0; row < BOARD_SIZE; row++) {
             for (int col = 0; col < BOARD_SIZE; col++) {
                 if (squares[row][col] != null) {
                     java.awt.Color color = (row + col) % 2 == 0
                             ? lightColor : darkColor;
-                    squares[row][col].setBackground(
-                            highlights[row][col] ? highlightColor : color);
+                    if (highlights[row][col] == 2) {
+                        squares[row][col].setBackground(redHighlightColor);
+                    } else if (highlights[row][col] == 1) {
+                        squares[row][col].setBackground(yellowHighlightColor);
+                    } else {
+                        squares[row][col].setBackground(color);
+                    }
                 }
             }
         }
@@ -187,13 +206,6 @@ public class ChessBoardGUI extends JPanel {
     private MouseAdapter createMouseListener(Position square) {
         return new MouseAdapter() {
             @Override
-            public void mouseClicked(MouseEvent event) {
-                if (SwingUtilities.isLeftMouseButton(event) && squareClickListener != null) {
-                    squareClickListener.accept(square);
-                }
-            }
-
-            @Override
             public void mousePressed(MouseEvent event) {
                 if (SwingUtilities.isLeftMouseButton(event)) {
                     pressedPosition = square;
@@ -202,17 +214,32 @@ public class ChessBoardGUI extends JPanel {
 
             @Override
             public void mouseReleased(MouseEvent event) {
-                if (!SwingUtilities.isLeftMouseButton(event) || pressedPosition == null) {
+                if (pressedPosition == null) {
                     return;
                 }
+
+                Position start = pressedPosition;
+                pressedPosition = null;
+
+                if (!SwingUtilities.isLeftMouseButton(event)) {
+                    return;
+                }
+
                 Point point = SwingUtilities.convertPoint(
                         event.getComponent(), event.getPoint(), ChessBoardGUI.this);
                 Position releasedPosition = positionAt(point);
-                if (releasedPosition != null && !pressedPosition.equals(releasedPosition)
-                        && squareDragListener != null) {
-                    squareDragListener.accept(pressedPosition, releasedPosition);
+
+                if (releasedPosition == null) {
+                    return;
                 }
-                pressedPosition = null;
+
+                if (start.equals(releasedPosition)) {
+                    if (squareClickListener != null) {
+                        squareClickListener.accept(start);
+                    }
+                } else if (squareDragListener != null) {
+                    squareDragListener.accept(start, releasedPosition);
+                }
             }
         };
     }
