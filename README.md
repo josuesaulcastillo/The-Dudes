@@ -1,38 +1,51 @@
+# The Dudes Chess Project
 
-# The Dudes: Chess Project
-A chess gameplay project with saving and loading, user customization, and move history.
+A Java Swing chess game for two players or one player against the computer.
 
-## Installation
+## How to run
 
-Download and extract the files. It can be run using the commands:
-```java
+From the project folder containing `Main.java`, run:
+
+```bash
 javac Main.java
 java Main
 ```
-*Note: This is case-sensitive.*
 
+## How to play
 
-## Usage
+White moves first. Click a piece and then its destination, or drag the piece to the destination square. The game highlights a king in check, rejects moves that leave your king in check, and announces checkmate or stalemate.
 
-**Movement:** Click on a piece and a square to move it to, or click and drag that piece to the chosen square. It must be that piece color's turn. You can capture pieces by moving to the square they are on. You can see the move history on the right-hand side and undo the last move with the Undo button on the bottom.
+## Extra Credit B — AI Chess Player
 
-*Note: Currently, piece movement is not validated against possible moves, and as such checking is not implemented. Checkmating is done by capturing the king, which will close the game after the dialog closes.*
+Choose **Game → Play vs. Computer**. You play White, and the computer plays Black. To try it, move your pawn from **E2 to E4**. Black replies automatically, and both moves appear in the history panel.
 
-**Settings:** Click on Settings in the top left corner. Then click Customize Board. Here you can choose the board color and size as well as the piece color. These will be saved alongside the game state.
+The computer considers each legal Black move and looks for checkmate. It scores captures based on the value of the piece taken and the most valuable piece White could capture in reply. When the material scores are close, it favors checks and moves toward the center.
 
-**Save and Load:** Click Game in the top left corner. Here you can create a new game, save your current game, or load a saved game. Games are saved as .chess files to your local computer.
+In computer mode, **Undo** takes back your move and Black’s reply so you can try a different move. **Save Game** and **Load Game** remember the opponent and move history. Choose **Game → New Game** to start a two-player game.
 
+## Settings
 
-### Class Information
+Choose **Settings → Customize Board** to change the board colors, piece style, or board size.
 
-- **University:** Texas State University
+## Run the tests
 
-- **Course:** CS 3354 – Object-Oriented Programming
+From the project folder, run:
 
-- **Semester:** Fall 2026
+```bash
+javac Main.java GUI/GuiFeaturesTest.java
+java -Djava.awt.headless=true GUI.GuiFeaturesTest
+```
 
+The tests cover legal computer replies, Fool’s Mate, Undo, save/load, and GUI behavior. A successful run prints `All GUI-feature regression checks passed.`
 
-### Team Members
+## Class information
+
+- Texas State University
+- CS 3354 — Object-Oriented Programming
+- Fall 2026
+
+## Team members
+
 - yqy19 | Mercury Ruane (@MercuryRuane)
 - qjn16 | Rue Taylor (@Birvenev)
 - puc14 | Josue Castillo (@josuesaulcastillo)
