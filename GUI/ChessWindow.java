@@ -1,43 +1,32 @@
 package GUI;
+
 import java.awt.BorderLayout;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Locale;
 import javax.swing.*;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
+import GameState.Color;
 import Pieces.Piece;
-import GameState.Color;;
 
-/**
- * Connects the team's board view to menus,
- * settings, history, and one session.
- */
 public final class ChessWindow extends JFrame {
-
     private final ChessBoardGUI boardView;
     private ChessSession session = new ChessSession();
-
-    private final GameHistoryPanel history =
-            new GameHistoryPanel(this::undo);
-
+    private final GameHistoryPanel history = new GameHistoryPanel(this::undo);
     private final JLabel status = new JLabel();
-
     private String selected;
 
-    /**
-     * Builds a window using the existing
-     * team board and piece classes.
-     */
     public ChessWindow() {
         super("The Dudes - Chess");
-
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
 
         setJMenuBar(new GameMenuBar(
-                this::newGame,
+                () -> newGame(false),
+                () -> newGame(true),
                 () -> saveGame(),
                 this::loadGame,
                 this::settings));
@@ -46,17 +35,14 @@ public final class ChessWindow extends JFrame {
         add(boardView, BorderLayout.CENTER);
         add(history, BorderLayout.EAST);
 
-        status.setBorder(
-                BorderFactory.createEmptyBorder(8, 10, 8, 10));
-
+        status.setBorder(BorderFactory.createEmptyBorder(8, 10, 8, 10));
         add(status, BorderLayout.SOUTH);
 
         boardView.setSquareClickListener(
                 position -> click(position.toString()));
 
         boardView.setSquareDragListener(
-                (from, to) ->
-                        move(from.toString(), to.toString()));
+                (from, to) -> move(from.toString(), to.toString()));
 
         addWindowListener(new WindowAdapter() {
             @Override
@@ -68,117 +54,82 @@ public final class ChessWindow extends JFrame {
         });
 
         setResizable(false);
-
         applyAppearance();
         refresh();
-
         setLocationRelativeTo(null);
     }
 
-    /** Gets the board GUI */
     public ChessBoardGUI getBoardGUI() {
         return boardView;
     }
 
-    /**
-     * Handles selection without creating a history entry.
-     */
     private void click(String square) {
-        if (session.finished()) {
-            return;
-        }
+        if (session.finished()) return;
 
-        Piece piece = session.board().getPiece(
-                ChessSession.position(square));
+        Piece piece = session.board().getPiece(ChessSession.position(square));
 
-        if (piece != null
-                && piece.getColor().isColor("white")
-                == session.whiteTurn()) {
-
+        if (piece != null && piece.getColor().isColor("white") == session.whiteTurn()) {
             selected = square.equals(selected) ? null : square;
             refresh();
-
         } else if (selected != null) {
             move(selected, square);
         }
     }
 
-    /**
-     * Sends both click and drag moves
-     * through the same model operation.
-     */
+    // Clicks and drags both come through this method.
     private void move(String from, String to) {
-        boolean moved = session.move(from, to);
+        if (session.finished()) return;
+        if (session.computerMode() && !session.whiteTurn()) return;
 
         selected = null;
-        refresh();
 
-        if (!moved && !session.finished()) {
-            status.setText(
-                    "Choose your piece and an empty "
-                            + "or opponent's square.");
+        if (!session.move(from, to)) {
+            refresh();
+            status.setText("Choose a legal move for your piece.");
+            return;
         }
 
-        if (moved && session.finished()) {
+        // The session checks the mode, turn, and game result before playing.
+        session.playComputerTurn();
+        refresh();
+
+        if (session.finished()) {
             finishGame();
         }
     }
 
-    /**
-     * Shows the required winner popup,
-     * then closes this game and its dialogs.
-     */
     private void finishGame() {
-        String winner =
-                session.whiteTurn() ? "Black" : "White";
+        Color nextPlayer = new Color(session.whiteTurn() ? "white" : "black");
+        String winner = session.whiteTurn() ? "Black" : "White";
+
+        String message = session.board().isCheck(nextPlayer)
+                ? "Checkmate. " + winner + " wins!"
+                : "Stalemate. Draw.";
 
         JOptionPane.showMessageDialog(
-                this,
-                winner
-                        + " wins!",
-                "Game Over",
-                JOptionPane.INFORMATION_MESSAGE);
+                this, message, "Game Over", JOptionPane.INFORMATION_MESSAGE);
 
         dispose();
     }
 
-    /**
-     * Reverses one move and removes any old selection.
-     */
     private void undo() {
-        if (session.finished()) {
-            return;
-        }
+        if (session.finished()) return;
 
         session.undo();
         selected = null;
-
         refresh();
     }
 
-    /**
-     * Resets play data only after
-     * unsaved changes have been handled.
-     */
-    private void newGame() {
-        if (!mayDiscard()) {
-            return;
-        }
+    private void newGame(boolean againstComputer) {
+        if (!mayDiscard()) return;
 
-        session.newGame();
+        session.newGame(againstComputer);
         selected = null;
-
         refresh();
     }
 
-    /**
-     * Prompts to save, discard, or cancel.
-     * Cancelled or failed saves return false.
-     */
     private boolean mayDiscard() {
-        if (!session.dirty()) {
-            return true;
-        }
+        if (!session.dirty()) return true;
 
         int answer = JOptionPane.showOptionDialog(
                 this,
@@ -190,62 +141,43 @@ public final class ChessWindow extends JFrame {
                 new String[] {"Save", "Discard", "Cancel"},
                 "Save");
 
-        return answer == 1
-                || (answer == 0 && saveGame());
+        return answer == 1 || (answer == 0 && saveGame());
     }
 
-    /**
-     * Creates a chooser with a chess-save filter.
-     */
     private JFileChooser chooser() {
         JFileChooser chooser = new JFileChooser();
-
-        chooser.setFileFilter(
-                new FileNameExtensionFilter(
-                        "Chess saves (*.chess)", "chess"));
-
+        chooser.setFileFilter(new FileNameExtensionFilter(
+                "Chess saves (*.chess)", "chess"));
         return chooser;
     }
 
-    /**
-     * Saves to the chosen filename.
-     * Returns false on cancellation or a file error.
-     */
     private boolean saveGame() {
         JFileChooser chooser = chooser();
 
-        if (chooser.showSaveDialog(this)
-                != JFileChooser.APPROVE_OPTION) {
+        if (chooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
             return false;
         }
 
         Path path = chooser.getSelectedFile().toPath();
 
-        if (!path.getFileName()
-                .toString()
-                .toLowerCase(Locale.ROOT)
-                .endsWith(".chess")) {
-
-            path = path.resolveSibling(
-                    path.getFileName() + ".chess");
+        if (!path.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".chess")) {
+            path = path.resolveSibling(path.getFileName() + ".chess");
         }
 
-        if (java.nio.file.Files.exists(path)
-                && JOptionPane.showConfirmDialog(
-                        this,
-                        "Replace " + path.getFileName() + "?",
-                        "Overwrite save",
-                        JOptionPane.YES_NO_OPTION)
-                != JOptionPane.YES_OPTION) {
-            return false;
+        if (Files.exists(path)) {
+            int answer = JOptionPane.showConfirmDialog(
+                    this,
+                    "Replace " + path.getFileName() + "?",
+                    "Overwrite save",
+                    JOptionPane.YES_NO_OPTION);
+
+            if (answer != JOptionPane.YES_OPTION) return false;
         }
 
         try {
             session.save(path);
-
             refresh();
             status.setText("Game saved.");
-
             return true;
         } catch (IOException | SecurityException ex) {
             showError("Could not save game", ex);
@@ -253,29 +185,22 @@ public final class ChessWindow extends JFrame {
         }
     }
 
-    /**
-     * Validates a candidate before asking to discard
-     * or replacing the current game.
-     */
     private void loadGame() {
         JFileChooser chooser = chooser();
 
-        if (chooser.showOpenDialog(this)
-                != JFileChooser.APPROVE_OPTION) {
+        if (chooser.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) {
             return;
         }
 
         try {
-            ChessSession loaded = ChessSession.load(
-                    chooser.getSelectedFile().toPath());
-
-            if (!mayDiscard()) {
-                return;
-            }
+            ChessSession loaded = ChessSession.load(chooser.getSelectedFile().toPath());
+            if (!mayDiscard()) return;
 
             session = loaded;
             selected = null;
 
+            // A saved computer game can resume with Black to move.
+            session.playComputerTurn();
             applyAppearance();
             refresh();
 
@@ -287,27 +212,16 @@ public final class ChessWindow extends JFrame {
         }
     }
 
-    /**
-     * Opens a fresh dialog initialized
-     * with the applied settings.
-     */
     private void settings() {
         new SettingsDialog(
                 this,
                 session.options(),
                 options -> {
-                    boolean resized =
-                            options.size()
-                                    != session.options().size();
-
+                    boolean resized = options.size() != session.options().size();
                     session.setOptions(options);
 
-                    boardView.setBoardColors(
-                            options.light(),
-                            options.dark());
-
-                    SettingsDialog.stylePieces(
-                            boardView, options.pieces());
+                    boardView.setBoardColors(options.light(), options.dark());
+                    SettingsDialog.stylePieces(boardView, options.pieces());
 
                     if (resized) {
                         boardView.setSquareSize(options.pixels());
@@ -318,81 +232,52 @@ public final class ChessWindow extends JFrame {
                 }).setVisible(true);
     }
 
-    /**
-     * Applies loaded settings and packs
-     * during initialization or loading.
-     */
     private void applyAppearance() {
         SettingsDialog.Options options = session.options();
 
-        boardView.setBoardColors(
-                options.light(),
-                options.dark());
-
+        boardView.setBoardColors(options.light(), options.dark());
         boardView.setSquareSize(options.pixels());
-
-        SettingsDialog.stylePieces(
-                boardView, options.pieces());
-
+        SettingsDialog.stylePieces(boardView, options.pieces());
         pack();
     }
 
-    /**
-     * Redraws data without resizing the frame on every move.
-     */
     private void refresh() {
         boardView.refresh(session.board());
         boardView.clearHighlights();
 
         if (selected != null) {
-            boardView.highlightSquare(
-                    ChessSession.position(selected), 1);
+            boardView.highlightSquare(ChessSession.position(selected), 1);
         }
 
-        Color white = new Color("white");
-        Color black = new Color("black");
-        if (session.board().isCheckmate(white) || session.board().isCheckmate(black)) {
-            finishGame();
-        }
+        String side = session.whiteTurn() ? "White" : "Black";
+        Color currentPlayer = new Color(side.toLowerCase(Locale.ROOT));
+        boolean inCheck = session.board().isCheck(currentPlayer);
 
-        if (session.board().isCheck(white)) {
-            boardView.highlightSquare(session.board().getKingPosition(white), 2);
-        }
-
-        if (session.board().isCheck(black)) {
-            boardView.highlightSquare(session.board().getKingPosition(black), 2);
+        if (inCheck) {
+            boardView.highlightSquare(session.board().getKingPosition(currentPlayer), 2);
         }
 
         history.refresh(session);
 
-        status.setText(
-                session.finished()
-                        ? "Game over"
-                        : (session.whiteTurn() ? "White" : "Black")
-                        + " to move - click or drag a piece.");
+        if (session.finished()) {
+            status.setText("Game over");
+        } else if (inCheck) {
+            status.setText(side + " is in check.");
+        } else {
+            status.setText(side + " to move - click or drag a piece.");
+        }
 
-        setTitle(
-                "The Dudes - Chess"
-                        + (session.dirty() ? " *" : ""));
+        setTitle("The Dudes - Chess"
+                + (session.computerMode() ? " | You: White vs. Computer: Black" : "")
+                + (session.dirty() ? " *" : ""));
     }
 
-    /**
-     * Reports a recoverable file error
-     * without replacing the game.
-     */
     private void showError(String title, Exception error) {
         JOptionPane.showMessageDialog(
-                this,
-                error.getMessage(),
-                title,
-                JOptionPane.ERROR_MESSAGE);
+                this, error.getMessage(), title, JOptionPane.ERROR_MESSAGE);
     }
 
-    /**
-     * Launches the GUI on Swing's event dispatch thread.
-     */
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(
-                () -> new ChessWindow().setVisible(true));
+        SwingUtilities.invokeLater(() -> new ChessWindow().setVisible(true));
     }
 }
