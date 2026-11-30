@@ -1,0 +1,389 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="updated-cells" name="Unconnected UML cells">
+    <mxGraphModel dx="5695" dy="4495" grid="1" gridSize="10" guides="1" tooltips="1" connect="0" arrows="0" fold="1" page="1" pageScale="1" pageWidth="2574" pageHeight="2847" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="box-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#91a2b7;strokeWidth=1.3;overflow=fill;align=left;verticalAlign=top;spacing=0;resizable=1;rotatable=0;" value="&lt;div style=&quot;font-family:monospace;font-size:11px;text-align:left;line-height:1.25;&quot;&gt;&lt;div style=&quot;background:#ecf2fb;padding:9px; border-bottom:1px solid #a5b4c5;&quot;&gt;&lt;span style=&quot;color:#607286;font-size:10px;&quot;&gt;class · GameState&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-family:Arial;font-size:16px;color:#19345b;&quot;&gt;Board&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- board: Position[][]&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a5b4c5;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ Board()&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ initializePieces(): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- clearBoard(): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- placePiece(piece: Piece, file: String, rank: int): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- getBoardPosition(position: Position): Position&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ getPiece(position: Position): Piece&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ movePiece(from: Position, to: Position): Piece&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ getKingPosition(color: Color): Position&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ isCheck(color: Color): boolean&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ isCheckmate(color: Color): boolean&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ placePiece(piece: Piece): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ display(): void&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="330" width="600" x="1230" y="-1753" as="geometry" />
+        </mxCell>
+        <mxCell id="box-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#91a2b7;strokeWidth=1.3;overflow=fill;align=left;verticalAlign=top;spacing=0;resizable=1;rotatable=0;" value="&lt;div style=&quot;font-family:monospace;font-size:11px;text-align:left;line-height:1.25;&quot;&gt;&lt;div style=&quot;background:#ecf2fb;padding:9px; border-bottom:1px solid #a5b4c5;&quot;&gt;&lt;span style=&quot;color:#607286;font-size:10px;&quot;&gt;class · GameState&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-family:Arial;font-size:16px;color:#19345b;&quot;&gt;Position&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- rank: int&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- file: String&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- piece: Piece&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {static final} FILES: String&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a5b4c5;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ Position(file: String, rank: int, piece: Piece)&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ Position(file: int, rank: int, piece: Piece)&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ Position(file: String, rank: int)&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ Position(file: int, rank: int)&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {static} normalizeFileIndex(fileNum: int): String&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ setFile(file: String): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ setFile(fileNum: int): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ setRank(rank: int): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ getFile(): String&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ getRank(): int&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ getPosition(): String&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ getPiece(): Piece&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ setPiece(piece: Piece): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ equals(obj: Object): boolean&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ hashCode(): int&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ toString(): String&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="456" width="600" x="1250" y="-1290" as="geometry" />
+        </mxCell>
+        <mxCell id="box-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#91a2b7;strokeWidth=1.3;overflow=fill;align=left;verticalAlign=top;spacing=0;resizable=1;rotatable=0;" value="&lt;div style=&quot;font-family:monospace;font-size:11px;text-align:left;line-height:1.25;&quot;&gt;&lt;div style=&quot;background:#ecf2fb;padding:9px; border-bottom:1px solid #a5b4c5;&quot;&gt;&lt;span style=&quot;color:#607286;font-size:10px;&quot;&gt;class · GameState&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-family:Arial;font-size:16px;color:#19345b;&quot;&gt;Color&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ color: String&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a5b4c5;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ Color(color: String)&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ isColor(other: String): boolean&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ isColor(other: Color): boolean&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ setColor(color: String): void&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="186" width="600" x="2060" y="-2423" as="geometry" />
+        </mxCell>
+        <mxCell id="box-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#91a2b7;strokeWidth=1.3;overflow=fill;align=left;verticalAlign=top;spacing=0;resizable=1;rotatable=0;" value="&lt;div style=&quot;font-family:monospace;font-size:11px;text-align:left;line-height:1.25;&quot;&gt;&lt;div style=&quot;background:#ecf2fb;padding:9px; border-bottom:1px solid #a5b4c5;&quot;&gt;&lt;span style=&quot;color:#607286;font-size:10px;&quot;&gt;class · GameState&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-family:Arial;font-size:16px;color:#19345b;&quot;&gt;Game&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- board: Board&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- whitePlayer: Player&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- blackPlayer: Player&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- currentTurn: Color&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- gameRunning: boolean&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a5b4c5;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ Game()&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ start(): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ end(): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ play(): void&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="258" width="600" x="2820" y="-1703" as="geometry" />
+        </mxCell>
+        <mxCell id="box-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#91a2b7;strokeWidth=1.3;overflow=fill;align=left;verticalAlign=top;spacing=0;resizable=1;rotatable=0;" value="&lt;div style=&quot;font-family:monospace;font-size:11px;text-align:left;line-height:1.25;&quot;&gt;&lt;div style=&quot;background:#ecf2fb;padding:9px; border-bottom:1px solid #a5b4c5;&quot;&gt;&lt;span style=&quot;color:#607286;font-size:10px;&quot;&gt;class · GameState&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-family:Arial;font-size:16px;color:#19345b;&quot;&gt;Player&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- color: Color&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- availablePieces: List&amp;lt;Piece&amp;gt;&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {static final} input: Scanner&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a5b4c5;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ Player(color: Color)&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ getColor(): Color&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ getAvailablePieces(): List&amp;lt;Piece&amp;gt;&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ makeMove(board: Board): void&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="222" width="600" x="2040" y="-2003" as="geometry" />
+        </mxCell>
+        <mxCell id="box-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#91a2b7;strokeWidth=1.3;overflow=fill;align=left;verticalAlign=top;spacing=0;resizable=1;rotatable=0;" value="&lt;div style=&quot;font-family:monospace;font-size:11px;text-align:left;line-height:1.25;&quot;&gt;&lt;div style=&quot;background:#ecf2fb;padding:9px; border-bottom:1px solid #a5b4c5;&quot;&gt;&lt;span style=&quot;color:#607286;font-size:10px;&quot;&gt;abstract class · Pieces&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-family:Arial;font-size:16px;color:#19345b;&quot;&gt;Piece&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- color: Color&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- position: Position&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a5b4c5;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ Piece(color: Color, position: Position)&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ setPosition(position: Position): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ getColor(): Color&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ getPosition(): Position&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ {abstract} possibleMoves(): List&amp;lt;Position&amp;gt;&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ {abstract} possibleMoves(board: Board): List&amp;lt;Position&amp;gt;&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;# isOnBoard(file: int, rank: int): boolean&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;# fileIndex(position: Position): int&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;# positionAt(file: int, rank: int): Position&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;# canMoveTo(board: Board, destination: Position): boolean&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;# addSlidingMoves(board: Board, moves: List&amp;lt;Position&amp;gt;, fileStep: int,&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;  rankStep: int): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;# checkBoard(board: Board): void&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="366" width="600" x="470" y="-1200" as="geometry" />
+        </mxCell>
+        <mxCell id="box-7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#91a2b7;strokeWidth=1.3;overflow=fill;align=left;verticalAlign=top;spacing=0;resizable=1;rotatable=0;" value="&lt;div style=&quot;font-family:monospace;font-size:11px;text-align:left;line-height:1.25;&quot;&gt;&lt;div style=&quot;background:#ecf2fb;padding:9px; border-bottom:1px solid #a5b4c5;&quot;&gt;&lt;span style=&quot;color:#607286;font-size:10px;&quot;&gt;class · Pieces&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-family:Arial;font-size:16px;color:#19345b;&quot;&gt;Pawn&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;(no declared fields)&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a5b4c5;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ Pawn(color: Color, position: Position)&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ possibleMoves(): List&amp;lt;Position&amp;gt;&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ possibleMoves(board: Board): List&amp;lt;Position&amp;gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="168" width="600" x="-1075" y="-480" as="geometry" />
+        </mxCell>
+        <mxCell id="box-8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#91a2b7;strokeWidth=1.3;overflow=fill;align=left;verticalAlign=top;spacing=0;resizable=1;rotatable=0;" value="&lt;div style=&quot;font-family:monospace;font-size:11px;text-align:left;line-height:1.25;&quot;&gt;&lt;div style=&quot;background:#ecf2fb;padding:9px; border-bottom:1px solid #a5b4c5;&quot;&gt;&lt;span style=&quot;color:#607286;font-size:10px;&quot;&gt;class · Pieces&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-family:Arial;font-size:16px;color:#19345b;&quot;&gt;Rook&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;(no declared fields)&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a5b4c5;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ Rook(color: Color, position: Position)&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ possibleMoves(): List&amp;lt;Position&amp;gt;&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ possibleMoves(board: Board): List&amp;lt;Position&amp;gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="168" width="600" x="1590" y="-480" as="geometry" />
+        </mxCell>
+        <mxCell id="box-9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#91a2b7;strokeWidth=1.3;overflow=fill;align=left;verticalAlign=top;spacing=0;resizable=1;rotatable=0;" value="&lt;div style=&quot;font-family:monospace;font-size:11px;text-align:left;line-height:1.25;&quot;&gt;&lt;div style=&quot;background:#ecf2fb;padding:9px; border-bottom:1px solid #a5b4c5;&quot;&gt;&lt;span style=&quot;color:#607286;font-size:10px;&quot;&gt;class · Pieces&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-family:Arial;font-size:16px;color:#19345b;&quot;&gt;Knight&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {static final} OFFSETS: int[][]&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a5b4c5;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ Knight(color: Color, position: Position)&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ possibleMoves(): List&amp;lt;Position&amp;gt;&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ possibleMoves(board: Board): List&amp;lt;Position&amp;gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="168" width="600" x="2260" y="-480" as="geometry" />
+        </mxCell>
+        <mxCell id="box-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#91a2b7;strokeWidth=1.3;overflow=fill;align=left;verticalAlign=top;spacing=0;resizable=1;rotatable=0;" value="&lt;div style=&quot;font-family:monospace;font-size:11px;text-align:left;line-height:1.25;&quot;&gt;&lt;div style=&quot;background:#ecf2fb;padding:9px; border-bottom:1px solid #a5b4c5;&quot;&gt;&lt;span style=&quot;color:#607286;font-size:10px;&quot;&gt;class · Pieces&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-family:Arial;font-size:16px;color:#19345b;&quot;&gt;Bishop&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;(no declared fields)&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a5b4c5;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ Bishop(color: Color, position: Position)&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ possibleMoves(): List&amp;lt;Position&amp;gt;&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ possibleMoves(board: Board): List&amp;lt;Position&amp;gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="168" width="600" x="920" y="-480" as="geometry" />
+        </mxCell>
+        <mxCell id="box-11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#91a2b7;strokeWidth=1.3;overflow=fill;align=left;verticalAlign=top;spacing=0;resizable=1;rotatable=0;" value="&lt;div style=&quot;font-family:monospace;font-size:11px;text-align:left;line-height:1.25;&quot;&gt;&lt;div style=&quot;background:#ecf2fb;padding:9px; border-bottom:1px solid #a5b4c5;&quot;&gt;&lt;span style=&quot;color:#607286;font-size:10px;&quot;&gt;class · Pieces&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-family:Arial;font-size:16px;color:#19345b;&quot;&gt;Queen&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;(no declared fields)&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a5b4c5;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ Queen(color: Color, position: Position)&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ possibleMoves(): List&amp;lt;Position&amp;gt;&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ possibleMoves(board: Board): List&amp;lt;Position&amp;gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="168" width="600" x="255" y="-480" as="geometry" />
+        </mxCell>
+        <mxCell id="box-12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#91a2b7;strokeWidth=1.3;overflow=fill;align=left;verticalAlign=top;spacing=0;resizable=1;rotatable=0;" value="&lt;div style=&quot;font-family:monospace;font-size:11px;text-align:left;line-height:1.25;&quot;&gt;&lt;div style=&quot;background:#ecf2fb;padding:9px; border-bottom:1px solid #a5b4c5;&quot;&gt;&lt;span style=&quot;color:#607286;font-size:10px;&quot;&gt;class · Pieces&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-family:Arial;font-size:16px;color:#19345b;&quot;&gt;King&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;(no declared fields)&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a5b4c5;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ King(color: Color, position: Position)&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ possibleMoves(): List&amp;lt;Position&amp;gt;&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ possibleMoves(board: Board): List&amp;lt;Position&amp;gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="168" width="600" x="-410" y="-480" as="geometry" />
+        </mxCell>
+        <mxCell id="box-13" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#91a2b7;strokeWidth=1.3;overflow=fill;align=left;verticalAlign=top;spacing=0;resizable=1;rotatable=0;" value="&lt;div style=&quot;font-family:monospace;font-size:11px;text-align:left;line-height:1.25;&quot;&gt;&lt;div style=&quot;background:#ecf2fb;padding:9px; border-bottom:1px solid #a5b4c5;&quot;&gt;&lt;span style=&quot;color:#607286;font-size:10px;&quot;&gt;class · GUI&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-family:Arial;font-size:16px;color:#19345b;&quot;&gt;ChessBoardGUI&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {static final} BOARD_SIZE: int&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {final} squares: JPanel[][]&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {final} pieceLabels: ChessPieceDisplay[][]&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {final} highlights: int[][]&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- lightColor: java.awt.Color&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- darkColor: java.awt.Color&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- yellowHighlightColor: java.awt.Color&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- redHighlightColor: java.awt.Color&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- squareClickListener: Consumer&amp;lt;Position&amp;gt;&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- squareDragListener: BiConsumer&amp;lt;Position, Position&amp;gt;&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- pressedPosition: Position&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a5b4c5;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ ChessBoardGUI()&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ ChessBoardGUI(board: Board)&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ refresh(board: Board): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ setPiece(position: Position, piece: Piece): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ clearPiece(position: Position): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ clearPieces(): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ setSquareClickListener(listener: Consumer&amp;lt;Position&amp;gt;): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ setSquareDragListener(listener: BiConsumer&amp;lt;Position, Position&amp;gt;): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ setBoardColors(light: java.awt.Color, dark: java.awt.Color): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ setSquareSize(pixels: int): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ setPieceImageDirectory(directory: Path): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ reloadPieceImages(): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ highlightSquare(position: Position, color: int): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ clearHighlights(): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- updateSquareColors(): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- createMouseListener(square: Position): MouseAdapter&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- positionAt(point: Point): Position&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {static} positionFor(row: int, col: int): Position&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {static} rowOf(position: Position): int&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {static} colOf(position: Position): int&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="654" width="600" x="4450" y="-370" as="geometry" />
+        </mxCell>
+        <mxCell id="box-14" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#91a2b7;strokeWidth=1.3;overflow=fill;align=left;verticalAlign=top;spacing=0;resizable=1;rotatable=0;" value="&lt;div style=&quot;font-family:monospace;font-size:11px;text-align:left;line-height:1.25;&quot;&gt;&lt;div style=&quot;background:#ecf2fb;padding:9px; border-bottom:1px solid #a5b4c5;&quot;&gt;&lt;span style=&quot;color:#607286;font-size:10px;&quot;&gt;class · GUI&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-family:Arial;font-size:16px;color:#19345b;&quot;&gt;ChessPieceDisplay&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {static final} IMAGE_CACHE: Map&amp;lt;ImageKey, ImageIcon&amp;gt;&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {static final} MISSING_IMAGES: Set&amp;lt;ImageKey&amp;gt;&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- displayedPiece: Piece&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- imageDirectory: Path&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- pieceSize: int&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- colorStyle: int&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a5b4c5;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ ChessPieceDisplay()&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ setPiece(piece: Piece): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ getDisplayedPiece(): Piece&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ setImageDirectory(directory: Path): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ getImageDirectory(): Path&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ setPieceSize(pixels: int): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ getPieceSize(): int&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ setColorStyle(style: int): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ reloadImage(): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- updateDisplay(): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- loadImage(filename: String): ImageIcon&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- readImage(path: Path, filename: String): BufferedImage&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- symbol(type: String, white: boolean): BufferedImage&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="438" width="600" x="3230" y="-1290" as="geometry" />
+        </mxCell>
+        <mxCell id="box-15" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#91a2b7;strokeWidth=1.3;overflow=fill;align=left;verticalAlign=top;spacing=0;resizable=1;rotatable=0;" value="&lt;div style=&quot;font-family:monospace;font-size:11px;text-align:left;line-height:1.25;&quot;&gt;&lt;div style=&quot;background:#ecf2fb;padding:9px; border-bottom:1px solid #a5b4c5;&quot;&gt;&lt;span style=&quot;color:#607286;font-size:10px;&quot;&gt;final class · GUI&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-family:Arial;font-size:16px;color:#19345b;&quot;&gt;ChessWindow&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- session: ChessSession&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {final} boardView: ChessBoardGUI&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {final} history: GameHistoryPanel&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {final} status: JLabel&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- selected: String&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a5b4c5;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ ChessWindow()&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ getBoardGUI(): ChessBoardGUI&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- click(square: String): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- move(from: String, to: String): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- finishGame(): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- undo(): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- newGame(): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- mayDiscard(): boolean&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- chooser(): JFileChooser&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- saveGame(): boolean&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- loadGame(): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- settings(): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- applyAppearance(): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- refresh(): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- showError(title: String, error: Exception): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ {static} main(args: String[]): void&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="474" width="600" x="3420" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="box-16" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#91a2b7;strokeWidth=1.3;overflow=fill;align=left;verticalAlign=top;spacing=0;resizable=1;rotatable=0;" value="&lt;div style=&quot;font-family:monospace;font-size:11px;text-align:left;line-height:1.25;&quot;&gt;&lt;div style=&quot;background:#ecf2fb;padding:9px; border-bottom:1px solid #a5b4c5;&quot;&gt;&lt;span style=&quot;color:#607286;font-size:10px;&quot;&gt;final class · GUI&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-family:Arial;font-size:16px;color:#19345b;&quot;&gt;ChessSession&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {final} board: Board&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {final} moves: List&amp;lt;Move&amp;gt;&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- whiteTurn: boolean&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- finished: boolean&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- options: SettingsDialog.Options&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- savedState: String&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a5b4c5;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ board(): Board&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ whiteTurn(): boolean&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ finished(): boolean&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ moves(): List&amp;lt;Move&amp;gt;&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ options(): SettingsDialog.Options&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ setOptions(value: SettingsDialog.Options): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ dirty(): boolean&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ {static} position(square: String): Position&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ newGame(): void&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ move(from: String, to: String): boolean&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ undo(): boolean&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- document(): String&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ save(destination: Path): void  [throws IOException]&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ {static} load(path: Path): ChessSession  [throws IOException]&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="456" width="600" x="4460" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="box-17" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#91a2b7;strokeWidth=1.3;overflow=fill;align=left;verticalAlign=top;spacing=0;resizable=1;rotatable=0;" value="&lt;div style=&quot;font-family:monospace;font-size:11px;text-align:left;line-height:1.25;&quot;&gt;&lt;div style=&quot;background:#ecf2fb;padding:9px; border-bottom:1px solid #a5b4c5;&quot;&gt;&lt;span style=&quot;color:#607286;font-size:10px;&quot;&gt;final class · GUI&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-family:Arial;font-size:16px;color:#19345b;&quot;&gt;GameMenuBar&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;(no declared fields)&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a5b4c5;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ GameMenuBar(fresh: Runnable, save: Runnable, load: Runnable,&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;  settings: Runnable)&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- addItem(menu: JMenu, title: String, action: Runnable): void&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="168" width="600" x="3420" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="box-18" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#91a2b7;strokeWidth=1.3;overflow=fill;align=left;verticalAlign=top;spacing=0;resizable=1;rotatable=0;" value="&lt;div style=&quot;font-family:monospace;font-size:11px;text-align:left;line-height:1.25;&quot;&gt;&lt;div style=&quot;background:#ecf2fb;padding:9px; border-bottom:1px solid #a5b4c5;&quot;&gt;&lt;span style=&quot;color:#607286;font-size:10px;&quot;&gt;final class · GUI&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-family:Arial;font-size:16px;color:#19345b;&quot;&gt;GameHistoryPanel&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {final} history: JTextArea&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {final} whiteCaptures: JPanel&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {final} blackCaptures: JPanel&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {final} undo: JButton&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a5b4c5;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ GameHistoryPanel(undoAction: Runnable)&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- captureRow(panel: JPanel, title: String): JScrollPane&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ refresh(session: ChessSession): void&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="222" width="600" x="4460" y="789" as="geometry" />
+        </mxCell>
+        <mxCell id="box-19" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#91a2b7;strokeWidth=1.3;overflow=fill;align=left;verticalAlign=top;spacing=0;resizable=1;rotatable=0;" value="&lt;div style=&quot;font-family:monospace;font-size:11px;text-align:left;line-height:1.25;&quot;&gt;&lt;div style=&quot;background:#ecf2fb;padding:9px; border-bottom:1px solid #a5b4c5;&quot;&gt;&lt;span style=&quot;color:#607286;font-size:10px;&quot;&gt;final class · GUI&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-family:Arial;font-size:16px;color:#19345b;&quot;&gt;SettingsDialog&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;(no declared fields)&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a5b4c5;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ SettingsDialog(owner: JFrame, current: Options, apply: Consumer&amp;lt;Options&amp;gt;)&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ {static} stylePieces(component: Component, style: int): void&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="600" x="4480" y="1260" as="geometry" />
+        </mxCell>
+        <mxCell id="box-20" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#91a2b7;strokeWidth=1.3;overflow=fill;align=left;verticalAlign=top;spacing=0;resizable=1;rotatable=0;" value="&lt;div style=&quot;font-family:monospace;font-size:11px;text-align:left;line-height:1.25;&quot;&gt;&lt;div style=&quot;background:#ecf2fb;padding:9px; border-bottom:1px solid #a5b4c5;&quot;&gt;&lt;span style=&quot;color:#607286;font-size:10px;&quot;&gt;public record · GUI&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-family:Arial;font-size:16px;color:#19345b;&quot;&gt;ChessSession.Move&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {final} from: String&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {final} to: String&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {final} pieceName: String&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {final} white: boolean&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {final} captured: Piece&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a5b4c5;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ Move(from: String, to: String, pieceName: String, white: boolean,&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;  captured: Piece)  [generated canonical]&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ from(): String  [generated]&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ to(): String  [generated]&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ pieceName(): String  [generated]&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ white(): boolean  [generated]&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ captured(): Piece  [generated]&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ description(): String&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="330" width="600" x="5580" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="box-21" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#91a2b7;strokeWidth=1.3;overflow=fill;align=left;verticalAlign=top;spacing=0;resizable=1;rotatable=0;" value="&lt;div style=&quot;font-family:monospace;font-size:11px;text-align:left;line-height:1.25;&quot;&gt;&lt;div style=&quot;background:#ecf2fb;padding:9px; border-bottom:1px solid #a5b4c5;&quot;&gt;&lt;span style=&quot;color:#607286;font-size:10px;&quot;&gt;public record · GUI&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-family:Arial;font-size:16px;color:#19345b;&quot;&gt;SettingsDialog.Options&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {final} theme: int&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {final} pieces: int&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {final} size: int&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a5b4c5;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ Options(theme: int, pieces: int, size: int)  [compact constructor]&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ theme(): int  [generated]&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ pieces(): int  [generated]&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ size(): int  [generated]&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ pixels(): int&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ light(): java.awt.Color&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ dark(): java.awt.Color&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="276" width="600" x="5500" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="box-22" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#91a2b7;strokeWidth=1.3;overflow=fill;align=left;verticalAlign=top;spacing=0;resizable=1;rotatable=0;" value="&lt;div style=&quot;font-family:monospace;font-size:11px;text-align:left;line-height:1.25;&quot;&gt;&lt;div style=&quot;background:#ecf2fb;padding:9px; border-bottom:1px solid #a5b4c5;&quot;&gt;&lt;span style=&quot;color:#607286;font-size:10px;&quot;&gt;private record · GUI&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-family:Arial;font-size:16px;color:#19345b;&quot;&gt;ChessPieceDisplay.ImageKey&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {final} directory: Path&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {final} filename: String&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- {final} size: int&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a5b4c5;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;- ImageKey(directory: Path, filename: String,&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;  size: int)  [generated canonical]&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ directory(): Path  [generated]&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ filename(): String  [generated]&lt;/div&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ size(): int  [generated]&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="240" width="600" x="4080" y="-1370" as="geometry" />
+        </mxCell>
+        <mxCell id="box-23" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#91a2b7;strokeWidth=1.3;overflow=fill;align=left;verticalAlign=top;spacing=0;resizable=1;rotatable=0;" value="&lt;div style=&quot;font-family:monospace;font-size:11px;text-align:left;line-height:1.25;&quot;&gt;&lt;div style=&quot;background:#ecf2fb;padding:9px; border-bottom:1px solid #a5b4c5;&quot;&gt;&lt;span style=&quot;color:#607286;font-size:10px;&quot;&gt;class · (default)&lt;/span&gt;&lt;br&gt;&lt;b style=&quot;font-family:Arial;font-size:16px;color:#19345b;&quot;&gt;Main&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;(no declared fields)&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #a5b4c5;padding:6px 0;&quot;&gt;&lt;div style=&quot;padding:2px 8px; white-space:pre;&quot;&gt;+ {static} main(args: String[]): void&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="132" width="600" x="3430" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-1" edge="1" parent="1" style="endArrow=block;endSize=16;endFill=0;html=1;rounded=0;defaultLabelBackgroundColor=page;entryX=0.53;entryY=0.991;entryDx=0;entryDy=0;entryPerimeter=0;" target="box-6" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="788" y="-660" as="sourcePoint" />
+            <mxPoint x="1700" y="-470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-2" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="790" y="-660" as="sourcePoint" />
+            <mxPoint x="2540" y="-670" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-3" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;entryX=0.483;entryY=-0.013;entryDx=0;entryDy=0;entryPerimeter=0;" target="box-9" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2540" y="-670" as="sourcePoint" />
+            <mxPoint x="2680" y="-540" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-4" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;entryX=0.48;entryY=0.044;entryDx=0;entryDy=0;entryPerimeter=0;" target="box-8" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1880" y="-670" as="sourcePoint" />
+            <mxPoint x="1870" y="-372" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-5" edge="1" parent="1" source="box-10" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;exitX=0.439;exitY=0.063;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1160" y="-540" as="sourcePoint" />
+            <mxPoint x="1160" y="-670" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-6" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-900" y="-680" as="sourcePoint" />
+            <mxPoint x="800" y="-660" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-7" edge="1" parent="1" source="box-11" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;exitX=0.509;exitY=0.02;exitDx=0;exitDy=0;exitPerimeter=0;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="573" y="-399" as="sourcePoint" />
+            <mxPoint x="550" y="-670" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-8" edge="1" parent="1" source="box-12" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-127" y="-379" as="sourcePoint" />
+            <mxPoint x="-120" y="-670" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-9" edge="1" parent="1" source="box-7" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-797" y="-399" as="sourcePoint" />
+            <mxPoint x="-750" y="-680" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-10" edge="1" parent="1" source="box-1" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="box-4" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="1600" y="-1563" as="sourcePoint" />
+            <mxPoint x="2810" y="-1543" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-13" parent="1" style="line;strokeWidth=2;direction=south;html=1;" value="" vertex="1">
+          <mxGeometry height="222" width="10" x="2320" y="-1785" as="geometry" />
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-14" edge="1" parent="1" source="box-3" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;entryX=0.549;entryY=0.001;entryDx=0;entryDy=0;entryPerimeter=0;edgeStyle=orthogonalEdgeStyle;" target="box-4" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="3140" y="-2363" as="sourcePoint" />
+            <mxPoint x="2630" y="-2113" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-15" edge="1" parent="1" source="box-5" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;exitX=0.478;exitY=-0.011;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.451;entryY=1.005;entryDx=0;entryDy=0;entryPerimeter=0;" target="box-3" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="2210" y="-2083" as="sourcePoint" />
+            <mxPoint x="2260" y="-2133" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-16" edge="1" parent="1" source="box-6" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;entryX=-0.004;entryY=0.39;entryDx=0;entryDy=0;entryPerimeter=0;edgeStyle=orthogonalEdgeStyle;" target="box-5" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.2445" as="geometry">
+            <Array as="points">
+              <mxPoint x="750" y="-1916.4" />
+            </Array>
+            <mxPoint x="1220" y="-1250" as="sourcePoint" />
+            <mxPoint x="1260" y="-1280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-17" edge="1" parent="1" source="box-2" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;defaultLabelBackgroundColor=page;entryX=0.498;entryY=0.983;entryDx=0;entryDy=0;entryPerimeter=0;" target="box-1" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="1320" y="-1300" as="sourcePoint" />
+            <mxPoint x="1480" y="-1300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-19" edge="1" parent="1" source="box-2" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="box-6" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="1400" y="-1090" as="sourcePoint" />
+            <mxPoint x="1450" y="-1140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-21" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;entryX=0.01;entryY=0.517;entryDx=0;entryDy=0;entryPerimeter=0;" target="box-3" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.1709" as="geometry">
+            <Array as="points">
+              <mxPoint x="750" y="-2326.8" />
+            </Array>
+            <mxPoint x="750" y="-1920" as="sourcePoint" />
+            <mxPoint x="1540" y="-2110" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-23" edge="1" parent="1" source="box-16" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;defaultLabelBackgroundColor=page;entryX=0.993;entryY=0.539;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.011;exitY=0.458;exitDx=0;exitDy=0;exitPerimeter=0;" target="box-15" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="4430" y="520" as="sourcePoint" />
+            <mxPoint x="4070" y="570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-24" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;entryX=0.006;entryY=0.552;entryDx=0;entryDy=0;entryPerimeter=0;" target="box-18" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.3006" as="geometry">
+            <Array as="points">
+              <mxPoint x="4260" y="911.5" />
+            </Array>
+            <mxPoint x="4260" y="520" as="sourcePoint" />
+            <mxPoint x="4350" y="850" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-25" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;entryX=0;entryY=0.499;entryDx=0;entryDy=0;entryPerimeter=0;edgeStyle=orthogonalEdgeStyle;" target="box-13" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="4260" y="520" />
+              <mxPoint x="4260" y="-43.7" />
+            </Array>
+            <mxPoint x="4270" y="520" as="sourcePoint" />
+            <mxPoint x="4520" y="110" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-26" edge="1" parent="1" source="box-14" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;" target="box-13" value="">
+          <mxGeometry relative="1" width="160" x="0.3646" as="geometry">
+            <mxPoint x="4350" y="-1000" as="sourcePoint" />
+            <mxPoint x="4780" y="-390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-27" edge="1" parent="1" source="box-13" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;exitX=0.011;exitY=0.054;exitDx=0;exitDy=0;exitPerimeter=0;edgeStyle=orthogonalEdgeStyle;" target="box-2" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.4265" as="geometry">
+            <Array as="points">
+              <mxPoint x="3320" y="-334.7" />
+              <mxPoint x="3320" y="-750" />
+              <mxPoint x="2810" y="-750" />
+              <mxPoint x="2810" y="-1062" />
+            </Array>
+            <mxPoint x="2760" y="-550" as="sourcePoint" />
+            <mxPoint x="2810" y="-600" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-28" edge="1" parent="1" source="box-6" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;entryX=0.544;entryY=0.991;entryDx=0;entryDy=0;entryPerimeter=0;" target="box-14" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.7234" as="geometry">
+            <Array as="points">
+              <mxPoint x="1030" y="-720" />
+              <mxPoint x="3556.4" y="-720" />
+            </Array>
+            <mxPoint x="1030" y="-810" as="sourcePoint" />
+            <mxPoint x="3670" y="-720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-29" edge="1" parent="1" source="box-1" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;exitX=0.901;exitY=1.004;exitDx=0;exitDy=0;exitPerimeter=0;" target="box-16" value="">
+          <mxGeometry relative="1" width="160" x="0.8851" as="geometry">
+            <Array as="points">
+              <mxPoint x="1770.6" y="-1430" />
+              <mxPoint x="5370" y="-1430" />
+              <mxPoint x="5370" y="270" />
+              <mxPoint x="5410" y="270" />
+              <mxPoint x="5410" y="570" />
+            </Array>
+            <mxPoint x="2040" y="-1330" as="sourcePoint" />
+            <mxPoint x="5060" y="570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-30" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;" target="box-20" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="5410" y="470" as="sourcePoint" />
+            <mxPoint x="5010" y="570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-31" edge="1" parent="1" source="box-16" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;entryX=-0.002;entryY=0.605;entryDx=0;entryDy=0;entryPerimeter=0;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.844;exitDx=0;exitDy=0;exitPerimeter=0;" target="box-21" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="4980" y="820" as="sourcePoint" />
+            <mxPoint x="5030" y="770" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-32" edge="1" parent="1" source="box-14" style="endArrow=diamondThin;endFill=1;endSize=24;html=1;rounded=0;defaultLabelBackgroundColor=page;entryX=0.001;entryY=0.96;entryDx=0;entryDy=0;entryPerimeter=0;edgeStyle=orthogonalEdgeStyle;" target="box-18" value="">
+          <mxGeometry relative="1" width="160" x="0.5474" as="geometry">
+            <Array as="points">
+              <mxPoint x="3280" y="1002.1" />
+            </Array>
+            <mxPoint x="3200" y="890" as="sourcePoint" />
+            <mxPoint x="4340" y="1100" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-33" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;edgeStyle=orthogonalEdgeStyle;" target="box-20" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.9256" as="geometry">
+            <mxPoint x="3560" y="-720" as="sourcePoint" />
+            <mxPoint x="3770" y="-760" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-35" edge="1" parent="1" source="box-14" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;entryX=0.011;entryY=0.504;entryDx=0;entryDy=0;entryPerimeter=0;" target="box-22" value="Use">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="3770" y="-1070" as="sourcePoint" />
+            <mxPoint x="3930" y="-1070" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f_dEJ21ClLiBKxGZihuJ-36" edge="1" parent="1" source="box-19" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;exitX=0.998;exitY=0.683;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.487;entryY=1.006;entryDx=0;entryDy=0;entryPerimeter=0;edgeStyle=orthogonalEdgeStyle;" target="box-21" value="Use">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="6220" y="900" as="sourcePoint" />
+            <mxPoint x="6380" y="900" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XPgs5FyVu7fGrzoS-Uhq-1" edge="1" parent="1" source="box-23" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="box-15" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="3130" y="620" as="sourcePoint" />
+            <mxPoint x="3290" y="620" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XPgs5FyVu7fGrzoS-Uhq-2" edge="1" parent="1" source="box-15" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="box-17" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="3672" y="740" as="sourcePoint" />
+            <mxPoint x="3670" y="848" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XPgs5FyVu7fGrzoS-Uhq-3" edge="1" parent="1" source="box-15" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;entryX=0.004;entryY=0.595;entryDx=0;entryDy=0;entryPerimeter=0;" target="box-19" value="Use">
+          <mxGeometry relative="1" width="160" x="-0.4949" as="geometry">
+            <Array as="points">
+              <mxPoint x="4240" y="497" />
+              <mxPoint x="4240" y="1350" />
+            </Array>
+            <mxPoint x="4280" y="740" as="sourcePoint" />
+            <mxPoint x="4450" y="1397.142857142857" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XPgs5FyVu7fGrzoS-Uhq-4" edge="1" parent="1" source="box-13" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=-0.003;exitY=0.14;exitDx=0;exitDy=0;exitPerimeter=0;edgeStyle=orthogonalEdgeStyle;" target="box-2" value="Use">
+          <mxGeometry relative="1" width="160" x="-0.596" as="geometry">
+            <Array as="points">
+              <mxPoint x="3030" y="-278.4" />
+              <mxPoint x="3030" y="-1170" />
+            </Array>
+            <mxPoint x="3760" y="-250" as="sourcePoint" />
+            <mxPoint x="2950" y="-1170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XPgs5FyVu7fGrzoS-Uhq-5" edge="1" parent="1" source="box-13" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0;exitY=0.199;exitDx=0;exitDy=0;exitPerimeter=0;edgeStyle=orthogonalEdgeStyle;entryX=0.908;entryY=0.982;entryDx=0;entryDy=0;entryPerimeter=0;" target="box-6" value="Use">
+          <mxGeometry relative="1" width="160" x="-0.5837" as="geometry">
+            <Array as="points">
+              <mxPoint x="3010" y="-239.9" />
+              <mxPoint x="3010" y="-690" />
+              <mxPoint x="1014.8" y="-690" />
+            </Array>
+            <mxPoint x="3280" y="-200" as="sourcePoint" />
+            <mxPoint x="2950" y="-690" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XPgs5FyVu7fGrzoS-Uhq-6" edge="1" parent="1" source="box-18" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.517;entryY=0.987;entryDx=0;entryDy=0;entryPerimeter=0;" target="box-16" value="Use">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="4710" y="520" as="sourcePoint" />
+            <mxPoint x="4870" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XPgs5FyVu7fGrzoS-Uhq-7" edge="1" parent="1" source="box-18" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.14;exitDx=0;exitDy=0;exitPerimeter=0;edgeStyle=orthogonalEdgeStyle;entryX=-0.001;entryY=0.826;entryDx=0;entryDy=0;entryPerimeter=0;" target="box-20" value="Use">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="4710" y="520" as="sourcePoint" />
+            <mxPoint x="4870" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XPgs5FyVu7fGrzoS-Uhq-8" edge="1" parent="1" source="box-6" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.574;exitY=-0.009;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.002;entryY=0.43;entryDx=0;entryDy=0;entryPerimeter=0;edgeStyle=orthogonalEdgeStyle;" target="box-1" value="Use">
+          <mxGeometry relative="1" width="160" x="0.009" as="geometry">
+            <Array as="points">
+              <mxPoint x="814.4" y="-1610" />
+              <mxPoint x="1190" y="-1610" />
+              <mxPoint x="1190" y="-1611.1" />
+            </Array>
+            <mxPoint x="1400" y="-1370" as="sourcePoint" />
+            <mxPoint x="1560" y="-1370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XPgs5FyVu7fGrzoS-Uhq-9" edge="1" parent="1" source="box-5" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.001;exitY=0.69;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.631;entryY=0.007;entryDx=0;entryDy=0;entryPerimeter=0;edgeStyle=orthogonalEdgeStyle;" target="box-1" value="Use">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="1490" y="-1560" as="sourcePoint" />
+            <mxPoint x="1650" y="-1560" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XPgs5FyVu7fGrzoS-Uhq-10" edge="1" parent="1" source="box-1" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0;exitY=0.555;exitDx=0;exitDy=0;exitPerimeter=0;edgeStyle=orthogonalEdgeStyle;" target="box-6" value="Use">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <Array as="points">
+              <mxPoint x="830" y="-1569.8" />
+            </Array>
+            <mxPoint x="1490" y="-1560" as="sourcePoint" />
+            <mxPoint x="1650" y="-1560" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XPgs5FyVu7fGrzoS-Uhq-11" edge="1" parent="1" source="box-1" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.517;exitY=-0.011;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.876;entryDx=0;entryDy=0;entryPerimeter=0;edgeStyle=orthogonalEdgeStyle;" target="box-3" value="Use">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <Array as="points">
+              <mxPoint x="1540.2" y="-2260" />
+            </Array>
+            <mxPoint x="1510" y="-1640" as="sourcePoint" />
+            <mxPoint x="1670" y="-1640" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="XPgs5FyVu7fGrzoS-Uhq-12" edge="1" parent="1" source="box-18" style="endArrow=open;endSize=12;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=-0.003;exitY=0.137;exitDx=0;exitDy=0;exitPerimeter=0;edgeStyle=orthogonalEdgeStyle;" target="box-14" value="Use">
+          <mxGeometry relative="1" width="160" x="-0.1078" as="geometry">
+            <Array as="points">
+              <mxPoint x="4250" y="819.4" />
+              <mxPoint x="4250" y="-960" />
+            </Array>
+            <mxPoint x="4270" y="580" as="sourcePoint" />
+            <mxPoint x="4090" y="-960" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
